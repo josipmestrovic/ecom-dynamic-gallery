@@ -1,0 +1,24 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors / IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# PHP / Composer
+/vendor/
+composer.lock
+
+# Logs / temp
+*.log
+*.tmp
+
+# Build artifacts (none today, future-proof)
+/dist/
+/build/
+node_modules/

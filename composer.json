@@ -1,0 +1,38 @@
+{
+    "name": "josipmestrovic/ecom-dynamic-gallery",
+    "description": "Self-contained WordPress shortcode that renders an ACF-driven (or attachment-ID-driven) image gallery with a main image, horizontal-scrolling thumbnails, custom scrollbar, drag/swipe, and full-screen lightbox. Vanilla JS, no jQuery.",
+    "type": "wordpress-muplugin",
+    "license": "MIT",
+    "keywords": [
+        "wordpress",
+        "shortcode",
+        "gallery",
+        "lightbox",
+        "acf",
+        "image-gallery",
+        "thumbnail"
+    ],
+    "homepage": "https://github.com/josipmestrovic/ecom-dynamic-gallery",
+    "authors": [
+        {
+            "name": "Josip Meštrović",
+            "homepage": "https://github.com/josipmestrovic",
+            "role": "Maintainer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/josipmestrovic/ecom-dynamic-gallery/issues",
+        "source": "https://github.com/josipmestrovic/ecom-dynamic-gallery"
+    },
+    "require": {
+        "php": ">=7.4"
+    },
+    "suggest": {
+        "wpackagist-plugin/advanced-custom-fields": "Required for the default ACF render mode. Not needed if you only use the explicit `images=\"...\"` mode."
+    },
+    "autoload": {
+        "files": [
+            "dynamic-gallery.php"
+        ]
+    }
+}

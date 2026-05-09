@@ -1,0 +1,479 @@
+/* ==========================================================================
+   Ecom Dynamic Gallery — Styles
+   ========================================================================== */
+
+.tg-gallery {
+    max-width: 800px;
+
+}
+
+/* ------ Main / big image ------ */
+.tg-main-image {
+    position: relative; /* anchor for the absolutely-positioned counter */
+    width: 100%;
+    overflow: hidden;
+    border-radius: 18px;
+    line-height: 0; /* remove gap below img */
+    /* Reserve horizontal gestures for our swipe handler (so iOS won't
+       hijack a swipe as the back-gesture or fire pointercancel mid-drag);
+       still allow vertical page scroll and pinch-zoom. */
+    touch-action: pan-y pinch-zoom;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.tg-main-image img {
+    width: 100%;
+    height: 407px;
+    display: block;
+    object-fit: cover;
+    border-radius: 18px;
+    transition: opacity 0.3s ease;
+}
+
+/* ------ Thumbnail row — horizontal scroll (native bar hidden) ------ */
+.tg-thumbnails {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 12px;
+    margin: 12px 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    /* Hide native scrollbar — replaced by .tg-scrollbar below */
+    scrollbar-width: none;
+}
+
+.tg-thumbnails::-webkit-scrollbar {
+    display: none;
+    height: 0;
+    width: 0;
+}
+
+/* Drag-to-scroll cursor states */
+.tg-thumbnails {
+    cursor: grab;
+}
+
+.tg-thumbnails--dragging,
+.tg-thumbnails--dragging .tg-thumb {
+    cursor: grabbing;
+    scroll-behavior: auto; /* instant follow during drag */
+}
+
+.tg-thumbnails--dragging img {
+    pointer-events: none;
+}
+
+/* ------ Custom scrollbar (arrows + draggable thumb) ------ */
+.tg-scrollbar {
+    position: relative;
+    padding: 5px 15px;
+    border: 1px solid #EFEFEF;
+    border-radius: 100px;
+    user-select: none;
+}
+
+.tg-scrollbar__arrow {
+    position: absolute;
+    top: 50%;
+    /* Larger hit area (~24x24) without changing visual scrollbar geometry. */
+    width: 24px;
+    height: 24px;
+    transform: translateY(-50%);
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+    transition: opacity 0.2s ease;
+}
+
+.tg-scrollbar__arrow--prev {
+    /* Center the 24px hit box over the 15px visual zone (offset = (24 - 15) / 2). */
+    left: -4.5px;
+}
+
+.tg-scrollbar__arrow--next {
+    right: -4.5px;
+}
+
+.tg-scrollbar__arrow svg {
+    display: block;
+    width: 8px;
+    height: 9px;
+}
+
+.tg-scrollbar__arrow--next svg {
+    transform: scaleX(-1);
+}
+
+.tg-scrollbar__arrow:hover {
+    opacity: 0.7;
+}
+
+.tg-scrollbar__arrow--disabled {
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.tg-scrollbar__track {
+    position: relative;
+    height: 8px;
+    background: transparent;
+}
+
+.tg-scrollbar__thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    min-width: 24px;
+    background: #9B9EA5;
+    border-radius: 5px;
+    cursor: grab;
+    transition: opacity 0.2s ease;
+}
+
+.tg-scrollbar__thumb:hover {
+    opacity: 0.7;
+}
+
+.tg-scrollbar__thumb--dragging {
+    cursor: grabbing;
+    opacity: 0.85;
+}
+
+.tg-scrollbar--hidden {
+    display: none;
+}
+
+.tg-thumb {
+    /* Reset button styles */
+    appearance: none;
+    border: 4.2px solid transparent;
+    background: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    border-radius: 5px;
+    overflow: hidden;
+    line-height: 0;
+    transition: border-color 0.25s ease, opacity 0.25s ease;
+    /* Fixed size — never shrink, enable scroll */
+    width: 120px;
+    min-width: 120px;
+    flex-shrink: 0;
+}
+
+.tg-thumb img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    aspect-ratio: 4 / 3;
+    border-radius: 0;
+}
+
+/* Active / selected thumbnail */
+.tg-thumb--active {
+    border-color: #1C4168;
+    /* Inner highlight: keeps the navy border crisp against bright photos. */
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+/* Non-active thumbnails get a softer corner */
+.tg-thumb:not(.tg-thumb--active) {
+    border-radius: 4.5px;
+}
+
+.tg-thumb:not(.tg-thumb--active) img {
+    border-radius: 4.5px;
+}
+
+/* Hover */
+.tg-thumb:not(.tg-thumb--active):hover {
+    opacity: 0.9;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Focus visible for accessibility */
+.tg-thumb:focus-visible {
+    outline: 2px solid #1C4168;
+    outline-offset: 2px;
+}
+
+/* ------ Responsive ------ */
+@media (max-width: 1023px) {
+    .tg-main-image img {
+        height: 360px;
+    }
+}
+
+@media (max-width: 767px) {
+    .tg-thumbnails {
+        gap: 8px;
+    }
+
+    .tg-thumb {
+        width: 90px;
+        min-width: 90px;
+    }
+
+    .tg-main-image,
+    .tg-main-image img {
+        border-radius: 12px;
+    }
+
+    .tg-main-image img {
+        height: 240px;
+    }
+}
+
+/* ------ Reduced motion ------ */
+@media (prefers-reduced-motion: reduce) {
+    .tg-main-image img,
+    .tg-thumb,
+    .tg-scrollbar__arrow,
+    .tg-scrollbar__thumb,
+    .tg-lightbox {
+        transition: none;
+    }
+
+    .tg-thumbnails {
+        scroll-behavior: auto;
+    }
+}
+
+/* ==========================================================================
+   Counter pill ("3 / 6") — visible on all viewports.
+   ========================================================================== */
+
+.tg-counter {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 100px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #FFFFFF;
+    font-size: 12px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+    z-index: 2;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+
+.tg-counter__sep {
+    opacity: 0.7;
+    margin: 0 3px;
+}
+
+@media (min-width: 1024px) {
+    .tg-counter {
+        top: 14px;
+        right: 14px;
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+}
+
+/* ==========================================================================
+   Edge-fade hints on the thumbnail row — "there's more →"
+   Visible on all viewports. Toggled by JS via `--has-prev` / `--has-next`
+   classes that reflect current scroll position.
+   ========================================================================== */
+
+.tg-thumbnails-wrap {
+    position: relative;
+}
+
+.tg-thumbnails-wrap::before,
+.tg-thumbnails-wrap::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 32px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    z-index: 1;
+}
+.tg-thumbnails-wrap::before {
+    left: 0;
+    background: linear-gradient(to right, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+}
+.tg-thumbnails-wrap::after {
+    right: 0;
+    background: linear-gradient(to left, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+}
+.tg-thumbnails-wrap--has-prev::before { opacity: 1; }
+.tg-thumbnails-wrap--has-next::after  { opacity: 1; }
+
+@media (min-width: 768px) {
+    /* Slightly wider fade on desktop where thumbs are bigger. */
+    .tg-thumbnails-wrap::before,
+    .tg-thumbnails-wrap::after {
+        width: 48px;
+    }
+}
+
+/* ==========================================================================
+   Lightbox / full-screen viewer
+   ========================================================================== */
+
+.tg-main-image:focus-visible {
+    outline: 2px solid #1C4168;
+    outline-offset: 2px;
+}
+
+body.tg-lightbox-open {
+    overflow: hidden;
+}
+
+.tg-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.tg-lightbox[hidden] {
+    display: none;
+}
+
+.tg-lightbox--open {
+    opacity: 1;
+}
+
+.tg-lightbox__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    cursor: zoom-out;
+}
+
+.tg-lightbox__stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 64px;
+    box-sizing: border-box;
+    pointer-events: none;
+}
+
+.tg-lightbox__stage > * {
+    pointer-events: auto;
+}
+
+.tg-lightbox__img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.tg-lightbox__close,
+.tg-lightbox__nav {
+    position: absolute;
+    appearance: none;
+    background: rgba(0, 0, 0, 0.55);
+    color: #FFFFFF;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.tg-lightbox__close:hover,
+.tg-lightbox__nav:hover {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.tg-lightbox__close:focus-visible,
+.tg-lightbox__nav:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 2px;
+}
+
+.tg-lightbox__close {
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+}
+
+.tg-lightbox__nav {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+}
+
+.tg-lightbox__nav--prev { left: 16px; }
+.tg-lightbox__nav--next { right: 16px; }
+
+.tg-lightbox__nav[disabled] {
+    opacity: 0.3;
+    cursor: default;
+    pointer-events: none;
+}
+
+.tg-lightbox__counter {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #FFFFFF;
+    font-size: 14px;
+    line-height: 1;
+    background: rgba(0, 0, 0, 0.55);
+    padding: 6px 12px;
+    border-radius: 100px;
+    pointer-events: none;
+}
+
+@media (max-width: 767px) {
+    .tg-lightbox__stage {
+        padding: 56px 12px;
+    }
+    .tg-lightbox__nav {
+        width: 40px;
+        height: 40px;
+    }
+    .tg-lightbox__nav--prev { left: 8px; }
+    .tg-lightbox__nav--next { right: 8px; }
+    .tg-lightbox__close {
+        top: 8px;
+        right: 8px;
+        width: 40px;
+        height: 40px;
+    }
+}
